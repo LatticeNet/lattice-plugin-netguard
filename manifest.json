@@ -9,12 +9,12 @@
     "network:apply",
     "task:run"
   ],
-  "version": "0.2.0-alpha.9",
+  "version": "0.2.0",
   "publisher": "latticenet",
-  "signature_ed25519": "h8YUS5xyAOaGO1AkTOsPyQwroAVE3zf8/hR3AJpaxU3veDNKUk/QxhvfTGHNl4DTijVPjyb919FdCkptMJVwCg==",
+  "signature_ed25519": "EDqPyy3zQLn7qDCSRipyrfCc3mrUs6nMScFg956Uv7bNeK05d6EIjgiF6NLM+n+lwcZGylGg8XZd7CU8yI7nBw==",
   "bundle": {
     "format": "tar+gzip",
-    "digest_sha256": "879792ffcc8ae979c6ab8d7055578fabda2d7df4f417db66ab11a012d910e8b1"
+    "digest_sha256": "6f612b3f96180e20c4d4c551a6a7428d181c6ce5c4efd4278a713d23515e682f"
   },
   "runtime": {
     "protocol": "stdio-json-v1",
