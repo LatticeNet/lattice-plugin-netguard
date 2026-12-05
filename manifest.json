@@ -10,9 +10,9 @@
     "network:apply",
     "task:run"
   ],
-  "version": "0.3.0-alpha.2",
+  "version": "0.3.0-alpha.3",
   "publisher": "latticenet",
-  "signature_ed25519": "lloVRbXWLjnPQ3ZF1UAaNR0042EHqL1Xz/X1vMNxE4nO347FJks48M4CdTksIVH6cUeTcMeeG0l0dlyIlMu+BQ==",
+  "signature_ed25519": "8qOdethOIU7tLeBpWd/fVKh97ctVISP+AiaNhscsdfLWaxQnPWSIGFCrbs+AvKW4p7hE1vQgQ93oMAGUHo5yCA==",
   "signing_cert": {
     "key_id": "rel-2026-12",
     "publisher": "latticenet",
