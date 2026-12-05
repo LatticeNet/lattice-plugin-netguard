@@ -160,22 +160,34 @@ function firstRuleId(group: SecurityGroup): string {
 
       <template v-if="isOpen(group.id)">
         <PcRow v-if="!group.rules?.length">
-          <td class="pc-name" data-level="1" data-stack="name">
+          <td class="pc-name ng-rule ng-rule-span" :colspan="canAdmin ? COLUMNS - 1 : COLUMNS" data-level="1" data-stack="name">
             <span class="ng-absent">No rules. Everything stays dropped.</span>
           </td>
-          <PcTd :colspan="canAdmin ? COLUMNS - 2 : COLUMNS - 1" stack="summary" />
           <PcActionsCell v-if="canAdmin" />
         </PcRow>
-        <PcRow v-for="(rule, index) in group.rules ?? []" :id="index === 0 ? firstRuleId(group) : undefined" :key="rule.id">
+        <PcRow v-for="(rule, index) in group.rules ?? []" :id="index === 0 ? firstRuleId(group) : undefined" :key="rule.id" class="ng-rule-row">
           <td class="pc-name ng-rule" data-level="1" data-stack="name" :data-disabled="rule.disabled ? 'true' : undefined">
-            <span class="ng-rule-line">
+            <span class="ng-rule-head">
               <span class="ng-rule-index pc-mono">{{ index + 1 }}</span>
-              <PcKindChip :label="actionLabel(rule)" :title="rule.disabled ? 'Disabled: this rule is not compiled' : `Rule ${index + 1}, ${rule.action} ${rule.direction}`" />
-              <span class="pc-mono ng-rule-sentence" :title="ruleSentence(rule, context)">{{ ruleSentence(rule, context) }}</span>
+              <PcKindChip
+                :tone="rule.disabled ? undefined : rule.action === 'allow' ? 'info' : undefined"
+                :label="actionLabel(rule)"
+                :title="rule.disabled ? 'Disabled: this rule is not compiled' : `Rule ${index + 1}, ${rule.action} ${rule.direction}`"
+              />
+              <span class="ng-rule-dir pc-mono">{{ rule.direction }}</span>
             </span>
-            <small v-if="rule.comment" :title="rule.comment">{{ rule.comment }}</small>
           </td>
-          <PcTd :colspan="canAdmin ? COLUMNS - 2 : COLUMNS - 1" stack="summary" />
+          <PcTd
+            :colspan="canAdmin ? COLUMNS - 2 : COLUMNS - 1"
+            stack="summary"
+            class="ng-rule-body"
+            :data-disabled="rule.disabled ? 'true' : undefined"
+          >
+            <div class="ng-rule-detail">
+              <span class="pc-mono ng-rule-sentence" :title="ruleSentence(rule, context)">{{ ruleSentence(rule, context) }}</span>
+              <span v-if="rule.comment" class="ng-rule-comment" :title="rule.comment"># {{ rule.comment }}</span>
+            </div>
+          </PcTd>
           <PcActionsCell v-if="canAdmin" />
         </PcRow>
       </template>
