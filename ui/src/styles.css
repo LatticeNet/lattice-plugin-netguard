@@ -304,33 +304,51 @@ ul {
 
 /* ── rules under a group ─────────────────────────────────────────────────── */
 
-/* width 0 and min-width 100%: the sentence contributes nothing to the name
-   column's intrinsic width, so opening a group cannot widen the column and
-   drag RULES, USED BY, SOURCE and ACTIONS sideways; the line then fills
-   whatever width the group rows gave the column and ellipsises inside it.
-   The chassis uses the same trick for a cell's `small` line. */
-.ng-rule-line {
-  display: flex;
-  width: 0;
-  min-width: 100%;
+.ng-rule-row > td {
+  height: 36px;
+  background-color: color-mix(in oklch, var(--muted) 22%, var(--card));
+}
+
+.ng-rule-head {
+  display: inline-flex;
   align-items: center;
   gap: var(--space-2);
+  white-space: nowrap;
+}
+
+.ng-rule-dir {
+  color: var(--muted-foreground);
+  font-size: var(--pc-text-xs);
 }
 
 .ng-rule-index {
-  flex: 0 0 16px;
+  flex: 0 0 18px;
   color: var(--muted-foreground);
   text-align: right;
 }
 
-.ng-rule-sentence {
+.ng-rule-detail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
-.ng-rule[data-disabled="true"] .ng-rule-sentence {
+.ng-rule-sentence {
+  min-width: 0;
+  color: var(--foreground);
+  font-size: var(--text-mono);
+}
+
+.ng-rule-comment {
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: var(--pc-text-xs);
+}
+
+.ng-rule-body[data-disabled="true"] .ng-rule-sentence,
+.ng-rule[data-disabled="true"] .ng-rule-dir {
   color: var(--muted-foreground);
   text-decoration: line-through;
 }
@@ -1546,12 +1564,7 @@ ul {
     text-align: center;
   }
 
-  .ng-pinned-actions .ng-rule-line {
-    flex-wrap: wrap;
-  }
-
   .ng-pinned-actions .ng-rule-sentence {
-    flex-basis: 100%;
     overflow-wrap: anywhere;
     white-space: normal;
   }

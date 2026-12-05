@@ -10,9 +10,9 @@
     "network:apply",
     "task:run"
   ],
-  "version": "0.3.0-alpha.1",
+  "version": "0.3.0-alpha.2",
   "publisher": "latticenet",
-  "signature_ed25519": "65o4SqWg0ZaCipGNmjrTLDNtQw4m8EJNsGLwi8PLedhDwfxUnGfpML2Eg3PRn0K14RMN+kmB7fqR35AkM/uxDA==",
+  "signature_ed25519": "lloVRbXWLjnPQ3ZF1UAaNR0042EHqL1Xz/X1vMNxE4nO347FJks48M4CdTksIVH6cUeTcMeeG0l0dlyIlMu+BQ==",
   "signing_cert": {
     "key_id": "rel-2026-12",
     "publisher": "latticenet",
@@ -28,7 +28,7 @@
   },
   "bundle": {
     "format": "tar+gzip",
-    "digest_sha256": "05bf6d63d963b341c3c9fec1396025e3a72a1ae6d7f1b51a4efe7312c791d82b"
+    "digest_sha256": "5df499eed7ffc950822fd3fc4282f0d5da8a0fabc2bc4b3fa9d38b1d198e7bec"
   },
   "runtime": {
     "protocol": "none",
