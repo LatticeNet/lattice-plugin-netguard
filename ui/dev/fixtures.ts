@@ -96,11 +96,11 @@ const GROUPS: SecurityGroup[] = [
 ];
 
 const LEGACY_HOME: SecurityGroup = {
-  id: "legacy:cd-homeserver", name: "cd-homeserver baseline", version: 1, source: "legacy", node_id: "cd-homeserver",
+  id: "legacy:team-a-homeserver", name: "team-a-homeserver baseline", version: 1, source: "legacy", node_id: "team-a-homeserver",
   rules: [rule("l-ssh", { ports: [{ from: 22, to: 22 }] }), rule("l-web", { ports: [{ from: 80, to: 80 }, { from: 443, to: 443 }] })],
 };
 const LEGACY_NAS: SecurityGroup = {
-  id: "legacy:cd-nas", name: "cd-nas baseline", version: 1, source: "legacy", node_id: "cd-nas",
+  id: "legacy:team-a-nas", name: "team-a-nas baseline", version: 1, source: "legacy", node_id: "team-a-nas",
   rules: [rule("l-ssh", { ports: [{ from: 22, to: 22 }] }), rule("l-smb", { ports: [{ from: 445, to: 445 }], remote: { kind: "cidr", cidr: "192.168.1.0/24" } })],
 };
 
@@ -139,23 +139,23 @@ const SPECS: Spec[] = [
     listeners: [...relayListeners(), ...(index % 5 === 0 ? [listen(9100, "node_exporter")] : []), ...(index === 7 ? [listen(8080, "nginx")] : [])],
     lockout: index === 14, knock: index % 4 === 0 ? [22] : undefined, ageSeconds: 20 + index * 7,
   })),
-  { id: "metix-dmit-1", name: "[Metix]-DMIT-1", shape: "managed", groups: ["ssh", "relay-hub", "web"], zones: ["wireguard", "tailscale"], listeners: [...relayListeners(), listen(80, "nginx"), listen(443, "nginx")], ageSeconds: 41 },
-  { id: "metix-dmit-3", name: "[Metix]-DMIT-3", shape: "managed", groups: ["ssh", "relay-hub", "db-wg"], zones: ["wireguard"], listeners: [...relayListeners(), listen(5432, "postgres"), listen(5432, "postgres", "10.7.0.23")], ageSeconds: 33 },
-  { id: "metix-racknerd-1", name: "[Metix]-RackNerd-1", shape: "managed", groups: ["ssh", "relay-hub"], zones: ["wireguard"], listeners: relayListeners(), ageSeconds: 58 },
-  { id: "metix-dmit-2", name: "[Metix]-DMIT-2", shape: "drift", groups: ["ssh", "relay-hub", "db-wg"], zones: ["wireguard"], listeners: [...relayListeners(), listen(5432, "postgres"), listen(8080, "nginx")], ageSeconds: 27 },
+  { id: "team-b-door-1", name: "[Team-B]-DOOR-1", shape: "managed", groups: ["ssh", "relay-hub", "web"], zones: ["wireguard", "tailscale"], listeners: [...relayListeners(), listen(80, "nginx"), listen(443, "nginx")], ageSeconds: 41 },
+  { id: "team-b-door-3", name: "[Team-B]-DOOR-3", shape: "managed", groups: ["ssh", "relay-hub", "db-wg"], zones: ["wireguard"], listeners: [...relayListeners(), listen(5432, "postgres"), listen(5432, "postgres", "10.7.0.23")], ageSeconds: 33 },
+  { id: "team-b-render-1", name: "[Team-B]-Render-1", shape: "managed", groups: ["ssh", "relay-hub"], zones: ["wireguard"], listeners: relayListeners(), ageSeconds: 58 },
+  { id: "team-b-door-2", name: "[Team-B]-DOOR-2", shape: "drift", groups: ["ssh", "relay-hub", "db-wg"], zones: ["wireguard"], listeners: [...relayListeners(), listen(5432, "postgres"), listen(8080, "nginx")], ageSeconds: 27 },
   { id: "fra-exit-02", name: "fra-exit-02", shape: "drift", groups: ["ssh", "relay-hub"], zones: ["wireguard"], listeners: [...relayListeners(), listen(8080, "nginx")], foreign: ["ip filter"], ageSeconds: 71 },
-  { id: "cd-build-1", name: "[cd]-build-1", shape: "observe", groups: ["ssh"], zones: [], listeners: [listen(22, "sshd"), listen(3434, "sshd"), listen(8080, "nginx"), listen(2375, "dockerd")], foreign: ["ip nat", "ip filter", "inet lattice_knock"], knock: [22, 3434], ageSeconds: 45 },
-  { id: "cd-build-2", name: "[cd]-build-2", shape: "observe", groups: ["ssh", "mgmt-office"], zones: ["tailscale"], listeners: [listen(22, "sshd"), listen(8443, "lattice-console"), listen(9100, "node_exporter", "100.64.0.12")], ageSeconds: 52 },
-  { id: "cd-lab-1", name: "[cd]-lab-1", shape: "observe", groups: [], zones: [], listeners: [listen(22, "sshd"), listen(3000, "grafana")], ageSeconds: 12 },
-  { id: "cd-lab-2", name: "[cd]-lab-2", shape: "observe-stale", groups: ["ssh"], zones: ["wireguard"], listeners: [listen(22, "sshd"), listen(6443, "kube-apiserver")], ageSeconds: 3 * 86400 + 1200 },
+  { id: "team-a-build-1", name: "[team-a]-build-1", shape: "observe", groups: ["ssh"], zones: [], listeners: [listen(22, "sshd"), listen(3434, "sshd"), listen(8080, "nginx"), listen(2375, "dockerd")], foreign: ["ip nat", "ip filter", "inet lattice_knock"], knock: [22, 3434], ageSeconds: 45 },
+  { id: "team-a-build-2", name: "[team-a]-build-2", shape: "observe", groups: ["ssh", "mgmt-office"], zones: ["tailscale"], listeners: [listen(22, "sshd"), listen(8443, "lattice-console"), listen(9100, "node_exporter", "100.64.0.12")], ageSeconds: 52 },
+  { id: "team-a-lab-1", name: "[team-a]-lab-1", shape: "observe", groups: [], zones: [], listeners: [listen(22, "sshd"), listen(3000, "grafana")], ageSeconds: 12 },
+  { id: "team-a-lab-2", name: "[team-a]-lab-2", shape: "observe-stale", groups: ["ssh"], zones: ["wireguard"], listeners: [listen(22, "sshd"), listen(6443, "kube-apiserver")], ageSeconds: 3 * 86400 + 1200 },
   // Adopting this baseline closes 5432, and cuts two paths the table it
   // builds does not keep: the alternate sshd on 3434, which only the knock
   // table lets in and no baseline rule accepts, and node_exporter on the
   // tailscale address, a zone the binding does not trust.
-  { id: "cd-homeserver", name: "[cd]-homeserver", shape: "legacy", groups: [], zones: [], listeners: [listen(22, "sshd"), listen(3434, "sshd"), listen(80, "nginx"), listen(443, "nginx"), listen(5432, "postgres"), listen(5432, "postgres", "::"), listen(9100, "node_exporter", "100.64.0.14"), listen(631, "cupsd", "127.0.0.1")], foreign: ["inet lattice_knock"], knock: [22, 3434], ageSeconds: 12 },
-  { id: "cd-nas", name: "[cd]-nas", shape: "legacy-stale", groups: [], zones: [], listeners: [listen(22, "sshd"), listen(445, "smbd")], ageSeconds: 5 * 86400 },
-  { id: "cd-mac-air", name: "[cd]-mac-air", shape: "unbound", groups: [], zones: [], listeners: [listen(5000, "ControlCenter"), listen(7000, "ControlCenter"), listen(22, "sshd")], knock: [22], ageSeconds: 118 },
-  { id: "cd-pi-zero", name: "[cd]-pi-zero", shape: "never", groups: [], zones: [], listeners: [], ageSeconds: 0 },
+  { id: "team-a-homeserver", name: "[team-a]-homeserver", shape: "legacy", groups: [], zones: [], listeners: [listen(22, "sshd"), listen(3434, "sshd"), listen(80, "nginx"), listen(443, "nginx"), listen(5432, "postgres"), listen(5432, "postgres", "::"), listen(9100, "node_exporter", "100.64.0.14"), listen(631, "cupsd", "127.0.0.1")], foreign: ["inet lattice_knock"], knock: [22, 3434], ageSeconds: 12 },
+  { id: "team-a-nas", name: "[team-a]-nas", shape: "legacy-stale", groups: [], zones: [], listeners: [listen(22, "sshd"), listen(445, "smbd")], ageSeconds: 5 * 86400 },
+  { id: "team-a-mac-air", name: "[team-a]-mac-air", shape: "unbound", groups: [], zones: [], listeners: [listen(5000, "ControlCenter"), listen(7000, "ControlCenter"), listen(22, "sshd")], knock: [22], ageSeconds: 118 },
+  { id: "team-a-pi-zero", name: "[team-a]-pi-zero", shape: "never", groups: [], zones: [], listeners: [], ageSeconds: 0 },
 ];
 
 function bindingFor(spec: Spec, index: number): NodeBinding {
@@ -177,7 +177,7 @@ function interfacesFor(spec: Spec, index: number): GuardInterface[] {
     { name: "eth0", addresses: [`203.0.113.${(index % 200) + 10}/24`, `2001:db8:1::${(index + 1).toString(16)}/64`], up: true },
   ];
   if (spec.zones.includes("wireguard") || spec.shape === "managed" || spec.shape === "drift") out.push({ name: "wg0", addresses: [`10.7.0.${(index % 200) + 2}/24`], up: true });
-  if (spec.zones.includes("tailscale") || spec.id === "cd-build-2") out.push({ name: "tailscale0", addresses: [`100.64.0.${(index % 200) + 2}/32`], up: true });
+  if (spec.zones.includes("tailscale") || spec.id === "team-a-build-2") out.push({ name: "tailscale0", addresses: [`100.64.0.${(index % 200) + 2}/32`], up: true });
   else if (spec.listeners.some((listener) => listener.address?.startsWith("100.64."))) out.push({ name: "tailscale0", addresses: ["100.64.0.14/32"], up: true });
   if (spec.foreign?.length) out.push({ name: "docker0", addresses: ["172.17.0.1/16"], up: false });
   return out;
@@ -195,7 +195,7 @@ function buildNode(spec: Spec, index: number, groups: SecurityGroup[]): NodeStat
   const legacy = spec.shape === "legacy" || spec.shape === "legacy-stale";
   const binding = bindingFor(spec, index);
   const resolvedGroups = legacy
-    ? [spec.id === "cd-homeserver" ? LEGACY_HOME : LEGACY_NAS]
+    ? [spec.id === "team-a-homeserver" ? LEGACY_HOME : LEGACY_NAS]
     : spec.groups.map((id) => groups.find((group) => group.id === id)).filter((group): group is SecurityGroup => Boolean(group));
   const node: GuardNode = {
     node_id: spec.id,
@@ -325,26 +325,26 @@ function reviewFor(state: NodeState): Review {
 // ── scenario state and handlers ─────────────────────────────────────────────
 
 /* Node groups (design 32 S4). asia-edge binds two groups to six relays and
- * an observe-only build box, which reads inactive; metix binds db-wg to the
- * four Metix nodes and the legacy homeserver. Two of the asia relays joined
- * after the last plan, so they have applied nothing yet; one Metix node left
+ * an observe-only build box, which reads inactive; team-b binds db-wg to the
+ * four Team-B nodes and the legacy homeserver. Two of the asia relays joined
+ * after the last plan, so they have applied nothing yet; one Team-B node left
  * a group it had applied. The long-named group is unbound, for wrapping. */
 interface StoredNodeGroupBinding { group_id: string; security_group_ids: string[]; version: number }
 const NODE_GROUPS: NodeGroupChoice[] = [
-  { id: "grp_asia", name: "asia-edge", members: ["hkg-edge-01", "hkg-edge-02", "sin-edge-01", "sin-edge-02", "nrt-edge-01", "nrt-edge-02", "cd-build-1"] },
-  { id: "grp_metix", name: "metix", members: ["metix-dmit-1", "metix-dmit-2", "metix-dmit-3", "metix-racknerd-1", "cd-homeserver"] },
-  { id: "grp_lab", name: "lab", members: ["cd-lab-1", "cd-lab-2"] },
+  { id: "grp_asia", name: "asia-edge", members: ["hkg-edge-01", "hkg-edge-02", "sin-edge-01", "sin-edge-02", "nrt-edge-01", "nrt-edge-02", "team-a-build-1"] },
+  { id: "grp_team_b", name: "team-b", members: ["team-b-door-1", "team-b-door-2", "team-b-door-3", "team-b-render-1", "team-a-homeserver"] },
+  { id: "grp_lab", name: "lab", members: ["team-a-lab-1", "team-a-lab-2"] },
   { id: "grp_long", name: "production relays in the mainland-adjacent regions with dual uplinks", members: ["hkg-edge-01", "sin-edge-01", "tpe-relay-01", "icn-relay-01"] },
 ];
 const NODE_GROUP_BINDINGS: StoredNodeGroupBinding[] = [
   { group_id: "grp_asia", security_group_ids: ["monitoring", "web"], version: 3 },
-  { group_id: "grp_metix", security_group_ids: ["db-wg"], version: 1 },
+  { group_id: "grp_team_b", security_group_ids: ["db-wg"], version: 1 },
 ];
 /* What each node's last apply compiled through node groups. */
 const APPLIED_DERIVED: Record<string, string[]> = {
   "hkg-edge-01": ["grp_asia:monitoring", "grp_asia:web"], "hkg-edge-02": ["grp_asia:monitoring", "grp_asia:web"],
   "sin-edge-01": ["grp_asia:monitoring", "grp_asia:web"], "sin-edge-02": ["grp_asia:monitoring", "grp_asia:web"],
-  "metix-dmit-1": ["grp_metix:db-wg"], "metix-dmit-3": ["grp_metix:db-wg"], "lax-exit-01": ["grp_asia:monitoring"],
+  "team-b-door-1": ["grp_team_b:db-wg"], "team-b-door-3": ["grp_team_b:db-wg"], "lax-exit-01": ["grp_asia:monitoring"],
 };
 
 interface State {

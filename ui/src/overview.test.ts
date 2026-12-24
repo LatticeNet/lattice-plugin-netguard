@@ -50,7 +50,7 @@ function view(
 }
 
 const fleet: ExposureRowView[] = [
-  view("dmit-2", { driftState: "drift" }, [span(22, "allowed", ["sshd"]), span(5432, "unexplained", ["postgres"]), span(8080, "unexplained", ["nginx"])]),
+  view("door-2", { driftState: "drift" }, [span(22, "allowed", ["sshd"]), span(5432, "unexplained", ["postgres"]), span(8080, "unexplained", ["nginx"])]),
   view("fra-exit-02", { driftState: "drift" }, [span(22, "allowed", ["sshd"]), span(8080, "unexplained", ["nginx"])]),
   view("lax-exit-02", { lastError: "selfcheck: control plane unreachable; rolled back" }, [span(22, "allowed", ["sshd"])]),
   view("hkg-edge-01", {}, [span(22, "allowed", ["sshd"]), span(31001, "allowed", ["sing-box"], 31012)]),
@@ -72,10 +72,10 @@ describe("the attention list", () => {
       ["apply-failed", "warning"],
     ]);
     expect(items[0]!.claim).toBe("4 ports open to the internet with no rule, on 3 nodes");
-    expect(items[0]!.proof).toBe("DMIT-2 5432 postgres, 8080 nginx · FRA-EXIT-02 8080 nginx · BUILD-1 2375 dockerd");
+    expect(items[0]!.proof).toBe("DOOR-2 5432 postgres, 8080 nginx · FRA-EXIT-02 8080 nginx · BUILD-1 2375 dockerd");
     expect(items[0]!.action).toEqual({ label: "Review", kind: "nodes" });
     expect(items[1]!.claim).toBe("2 nodes drifted: the live table differs from what Lattice applied");
-    expect(items[1]!.proof).toBe("DMIT-2, FRA-EXIT-02");
+    expect(items[1]!.proof).toBe("DOOR-2, FRA-EXIT-02");
     expect(items[2]!.claim).toBe("The last apply failed");
     expect(items[2]!.proof).toBe("LAX-EXIT-02: selfcheck: control plane unreachable; rolled back");
     expect(items[2]!.action).toEqual({ label: "Open LAX-EXIT-02", kind: "open", nodeId: "lax-exit-02" });
@@ -133,7 +133,7 @@ describe("the attention list", () => {
   });
 
   it("marks the nodes the Nodes filter keeps", () => {
-    expect(fleet.filter(needsAttention).map((item) => item.row.nodeId)).toEqual(["dmit-2", "fra-exit-02", "lax-exit-02", "build-1"]);
+    expect(fleet.filter(needsAttention).map((item) => item.row.nodeId)).toEqual(["door-2", "fra-exit-02", "lax-exit-02", "build-1"]);
   });
 });
 
@@ -181,7 +181,7 @@ describe("the ports picture", () => {
       ["22/tcp", 0, 1, 5],
       ["31001-31012/tcp", 0, 0, 1],
     ]);
-    expect(picture.rows[0]!.nodes.map((node) => node.nodeName)).toEqual(["DMIT-2", "FRA-EXIT-02"]);
+    expect(picture.rows[0]!.nodes.map((node) => node.nodeName)).toEqual(["DOOR-2", "FRA-EXIT-02"]);
     expect(picture.rows[3]!.nodes[0]).toEqual({ nodeId: "build-1", nodeName: "BUILD-1", verdict: "unknown" });
     expect(picture.rows[0]!.processes).toEqual(["nginx"]);
     expect(picture.rows[4]!.search).toBe("port:31001-31012/tcp");

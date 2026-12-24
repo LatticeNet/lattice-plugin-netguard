@@ -91,7 +91,7 @@ describe("the NetGuard page's own state", () => {
   it.each<[NgPageState, PageState]>([
     [state(), {}],
     [state({ view: "nodes" }), { view: "nodes" }],
-    [state({ view: "nodes", q: "postgres", show: "attention", open: "metix-dmit-2" }), { view: "nodes", open: "metix-dmit-2", q: "postgres", show: "attention" }],
+    [state({ view: "nodes", q: "postgres", show: "attention", open: "team-b-door-2" }), { view: "nodes", open: "team-b-door-2", q: "postgres", show: "attention" }],
     [state({ view: "groups", q: "relay" }), { view: "groups", q: "relay" }],
     [state({ open: "fra-exit-02" }), { open: "fra-exit-02" }],
     [state({ view: "groups", groups: ["ssh", "relay-hub"] }), { view: "groups", groups: "ssh,relay-hub" }],

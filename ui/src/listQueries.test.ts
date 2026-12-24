@@ -124,7 +124,7 @@ function view(id: string, over: Partial<PostureRow> = {}, open: OpenSpan[] = [],
 }
 
 const FLEET: ExposureRowView[] = [
-  view("dmit-2", { driftState: "drift", groupIds: ["ssh", "db-wg"], zoneIds: ["wireguard"] }, [span(22, "allowed", ["sshd"]), span(5432, "unexplained", ["postgres"]), span(8080, "unexplained", ["nginx"])], "loaded", { kind: "groups", names: ["ssh", "db-wg"] }),
+  view("door-2", { driftState: "drift", groupIds: ["ssh", "db-wg"], zoneIds: ["wireguard"] }, [span(22, "allowed", ["sshd"]), span(5432, "unexplained", ["postgres"]), span(8080, "unexplained", ["nginx"])], "loaded", { kind: "groups", names: ["ssh", "db-wg"] }),
   view("lax-exit-02", { lastError: "selfcheck: control plane unreachable; rolled back", groupIds: ["ssh"] }, [span(22, "allowed", ["sshd"])]),
   view("hkg-edge-01", { groupIds: ["ssh", "relay-hub"], zoneIds: ["wireguard"], foreignTableCount: 1 }, [span(22, "allowed", ["sshd"]), span(31001, "allowed", ["sing-box"], 31012)]),
   view("build-1", { coverage: "observe_only", driftState: "unknown", appliedTableSha: undefined, groupIds: ["ssh"], zoneIds: ["office"], collectedAt: ago(30) }, [span(2375, "unexplained", ["dockerd"]), span(21, "allowed", ["vsftpd"], 23)]),
@@ -160,8 +160,8 @@ describe("the Nodes query", () => {
       "is:drifted",
       "is:failed",
       "is:enforced",
-      "name:dmit",
-      "id:dmit-2",
+      "name:door",
+      "id:door-2",
       "sort:status,-unexplained,seen,applied,name",
     ];
     for (const text of [...terms, ...NODES_QUERY_EXAMPLES.map((example) => example.query)]) {
@@ -180,7 +180,7 @@ describe("the Nodes query", () => {
   });
 
   it("matches status on the verdict the Status column draws", () => {
-    expect(ids(run(nodes, FLEET, "status:drifted OR status:apply_failed"))).toEqual(["dmit-2", "lax-exit-02"]);
+    expect(ids(run(nodes, FLEET, "status:drifted OR status:apply_failed"))).toEqual(["door-2", "lax-exit-02"]);
     expect(ids(run(nodes, FLEET, "status:no_rule"))).toEqual(["build-1"]);
     expect(ids(run(nodes, FLEET, "status:never"))).toEqual(["pi-zero"]);
     expect(ids(run(nodes, FLEET, "status:reading"))).toEqual(["sin-edge-01"]);
@@ -197,24 +197,24 @@ describe("the Nodes query", () => {
 
   it("finds a port the way the Overview's picture counts it: that exact port or bank, on a fresh snapshot that was read", () => {
     // Not the 21-23 bank on build-1, not 2222 on homeserver.
-    expect(ids(run(nodes, FLEET, "port:22/tcp"))).toEqual(["dmit-2", "lax-exit-02", "hkg-edge-01"]);
+    expect(ids(run(nodes, FLEET, "port:22/tcp"))).toEqual(["door-2", "lax-exit-02", "hkg-edge-01"]);
     expect(ids(run(nodes, FLEET, "port:31001-31012/tcp"))).toEqual(["hkg-edge-01"]);
     expect(ids(run(nodes, FLEET, "port:22/udp"))).toEqual([]);
     // lab-2 is stale and sin-edge-01 still reading: neither is counted.
-    expect(ids(run(nodes, FLEET, "port:5432"))).toEqual(["dmit-2"]);
-    expect(ids(run(nodes, FLEET, "port:22*"))).toEqual(["dmit-2", "lax-exit-02", "hkg-edge-01", "homeserver"]);
+    expect(ids(run(nodes, FLEET, "port:5432"))).toEqual(["door-2"]);
+    expect(ids(run(nodes, FLEET, "port:22*"))).toEqual(["door-2", "lax-exit-02", "hkg-edge-01", "homeserver"]);
   });
 
   it("reads groups and zones by name or id, and the groups that manage a legacy node", () => {
-    expect(ids(run(nodes, FLEET, "group:db-wg"))).toEqual(["dmit-2"]);
+    expect(ids(run(nodes, FLEET, "group:db-wg"))).toEqual(["door-2"]);
     expect(ids(run(nodes, FLEET, "group:baseline"))).toEqual(["homeserver"]);
-    expect(ids(run(nodes, FLEET, "zone:wg"))).toEqual(["dmit-2", "hkg-edge-01"]);
+    expect(ids(run(nodes, FLEET, "zone:wg"))).toEqual(["door-2", "hkg-edge-01"]);
     expect(ids(run(nodes, FLEET, 'zone:"office vpn"'))).toEqual(["build-1"]);
   });
 
   it("takes OR, negation and numbers together", () => {
     expect(ids(run(nodes, FLEET, "is:attention -process:postgres"))).toEqual(["lax-exit-02", "build-1"]);
-    expect(ids(run(nodes, FLEET, "unexplained>0 sort:-unexplained"))).toEqual(["dmit-2", "build-1"]);
+    expect(ids(run(nodes, FLEET, "unexplained>0 sort:-unexplained"))).toEqual(["door-2", "build-1"]);
     expect(ids(run(nodes, FLEET, "(coverage:legacy OR coverage:unbound) -snapshot:never"))).toEqual(["homeserver"]);
     expect(ids(run(nodes, FLEET, "NOT group:ssh is:enforced"))).toEqual([]);
     expect(ids(run(nodes, FLEET, "foreign>=1"))).toEqual(["hkg-edge-01"]);
