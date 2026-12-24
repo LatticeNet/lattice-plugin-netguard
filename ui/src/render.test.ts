@@ -53,7 +53,7 @@ const empty: ExposureContext = { groups: [], zones: [] };
 const sockets = reality([listener(22, "sshd"), listener(5432, "postgres")]);
 
 function views(rulesRead: boolean): ExposureRowView[] {
-  return ["cd-build-1", "cd-lab-1"].map((id) => ({ row: row(id), exposure: computeExposure(row(id), sockets, empty, undefined, rulesRead), detail: "loaded" }));
+  return ["team-a-build-1", "team-a-lab-1"].map((id) => ({ row: row(id), exposure: computeExposure(row(id), sockets, empty, undefined, rulesRead), detail: "loaded" }));
 }
 
 const tableProps = (rows: ExposureRowView[]) => ({
@@ -88,11 +88,11 @@ describe("the Nodes table, rendered", () => {
     // 22 and 5432 are both unexplained here, so both are flagged and nothing is printed as allowed.
     expect(html).not.toContain('class="ng-span-allowed"');
     // The id is the name here, so it is not printed a second time under it.
-    expect(html).not.toMatch(/<small[^>]*>cd-build-1<\/small>/);
+    expect(html).not.toMatch(/<small[^>]*>team-a-build-1<\/small>/);
   });
 
   it("says a snapshot was not read, not that the node never reported, after a failed reality read", async () => {
-    const unread = ["cd-build-1"].map((id) => {
+    const unread = ["team-a-build-1"].map((id) => {
       const r = row(id, { snapshotStatus: "unknown", collectedAt: undefined });
       return { row: r, exposure: computeExposure(r, undefined, empty, undefined, true), detail: "loaded" as const };
     });
@@ -104,8 +104,8 @@ describe("the Nodes table, rendered", () => {
   });
 
   it("tells a session that cannot read reality that the age is not readable, and still names a failed apply", async () => {
-    const intentOnly = ["cd-build-1", "cd-lab-1"].map((id) => {
-      const r = row(id, { snapshotStatus: "unknown", collectedAt: undefined, coverage: "managed", ...(id === "cd-lab-1" ? { lastError: "nft: exit 1" } : {}) });
+    const intentOnly = ["team-a-build-1", "team-a-lab-1"].map((id) => {
+      const r = row(id, { snapshotStatus: "unknown", collectedAt: undefined, coverage: "managed", ...(id === "team-a-lab-1" ? { lastError: "nft: exit 1" } : {}) });
       return { row: r, exposure: computeExposure(r, undefined, empty, undefined, true), detail: "pending" as const };
     });
     const html = await render(ExposureTable, { ...tableProps(intentOnly), canSeeReality: false });
@@ -147,7 +147,7 @@ describe("the port picture, rendered", () => {
     expect(html).toContain("5432/tcp");
     expect(html.replace(/<!--[^>]*-->/g, "")).toContain("<span>2 nodes</span> · <span>not judged</span>");
     expect(html).toContain("The declared rules and zones were not read, so no port is judged, and a port bound to a zone address is counted as open.");
-    expect(html).toContain("cd-build-1 (not judged), cd-lab-1 (not judged). The declared rules were not read");
+    expect(html).toContain("team-a-build-1 (not judged), team-a-lab-1 (not judged). The declared rules were not read");
     expect(html).toContain("not judged, rules not read");
     expect(html).not.toContain("no rule</span>");
     expect(html).not.toContain("bind not reported");

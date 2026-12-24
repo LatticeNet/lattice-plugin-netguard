@@ -22,24 +22,24 @@ const overview = {
   zones: [],
   nodes: [
     {
-      node_id: "node_cd-build-1",
-      node_name: "cd-build-1",
+      node_id: "node_team-a-build-1",
+      node_name: "team-a-build-1",
       source: "stored",
-      binding: { node_id: "node_cd-build-1", group_ids: [], managed: false, version: 1 },
+      binding: { node_id: "node_team-a-build-1", group_ids: [], managed: false, version: 1 },
       groups: [],
       zones: [],
     },
   ],
 };
 const realityList = {
-  nodes: [{ node_id: "node_cd-build-1", node_name: "cd-build-1", snapshot_status: "fresh", drift_state: "unknown", collected_at: COLLECTED }],
+  nodes: [{ node_id: "node_team-a-build-1", node_name: "team-a-build-1", snapshot_status: "fresh", drift_state: "unknown", collected_at: COLLECTED }],
 };
 const realityDetail = {
   node: {
-    node_id: "node_cd-build-1",
+    node_id: "node_team-a-build-1",
     snapshot_status: "fresh",
     reality: {
-      node_id: "node_cd-build-1",
+      node_id: "node_team-a-build-1",
       collected_at: COLLECTED,
       listeners: [{ protocol: "tcp", address: "0.0.0.0", port: 22, process: "sshd" }],
       interfaces: [{ name: "eth0", addresses: ["203.0.113.4/24"], up: true }],

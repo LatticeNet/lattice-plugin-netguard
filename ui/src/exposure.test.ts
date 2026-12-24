@@ -256,7 +256,7 @@ describe("computeExposure", () => {
   });
 });
 
-// ── where a bind puts a socket: the legend-sg shapes ────────────────────────
+// ── where a bind puts a socket: the origin-sg shapes ────────────────────────
 
 /** The tailscale zone as the fleet declares it: interface only, no cidrs. */
 const tailscale: GuardZone = { id: "tailscale", name: "tailscale", interfaces: ["tailscale0"] };
@@ -264,14 +264,14 @@ const tailscale: GuardZone = { id: "tailscale", name: "tailscale", interfaces: [
 const wgPeers: GuardZone = { id: "wg-peers", name: "wg peers", interfaces: [], cidrs: ["10.7.0.0/24", "fd7a:115c:a1e0::/48"] };
 const legendZones = zoneIndex([tailscale, wgPeers, office]);
 const legendInterfaces = indexInterfaces([
-  { name: "eth0", addresses: ["2a14:7dc0:102:10a5::2f/48", "77.93.91.41/24", "fe80::be24:11ff:fe19:479a/64"], up: true },
+  { name: "eth0", addresses: ["2001:db8:102:10a5::2f/48", "192.0.2.102/24", "fe80::be24:11ff:fe19:479a/64"], up: true },
   { name: "lo", addresses: ["127.0.0.1/8", "::1/128"], up: true },
   { name: "tailscale0", addresses: ["100.86.92.48/32", "fd7a:115c:a1e0::cb39:5c30/128", "fe80::b559:cb32:1892:3dfb/64"], up: true },
 ]);
-const legendNode = row("legend-sg", {
+const legendNode = row("origin-sg", {
   coverage: "observe_only",
   driftState: "unknown",
-  intent: intent("legend-sg", [ssh], { binding: { node_id: "legend-sg", group_ids: ["ssh"], zone_ids: ["tailscale"], managed: false, version: 1 }, zones: [tailscale] }),
+  intent: intent("origin-sg", [ssh], { binding: { node_id: "origin-sg", group_ids: ["ssh"], zone_ids: ["tailscale"], managed: false, version: 1 }, zones: [tailscale] }),
 });
 const legendCtx: ExposureContext = { ...ctx, zones: [tailscale, wgPeers, office] };
 
@@ -302,7 +302,7 @@ describe("bindPlacement", () => {
     expect(bindPlacement(listener(22, "0.0.0.0"), legendZones, legendInterfaces)).toMatchObject({ kind: "public", label: "public" });
     expect(bindPlacement(listener(22, "::"), legendZones, legendInterfaces).kind).toBe("public");
     expect(bindPlacement(listener(22, "*"), legendZones, legendInterfaces).kind).toBe("public");
-    expect(bindPlacement(listener(443, "77.93.91.41", "nginx"), legendZones, legendInterfaces)).toMatchObject({ kind: "public" });
+    expect(bindPlacement(listener(443, "192.0.2.102", "nginx"), legendZones, legendInterfaces)).toMatchObject({ kind: "public" });
   });
 
   it("leaves a listener whose bind address is not in the report as unknown rather than guessing", () => {
@@ -312,7 +312,7 @@ describe("bindPlacement", () => {
   });
 });
 
-describe("computeExposure on legend-sg's sockets", () => {
+describe("computeExposure on origin-sg's sockets", () => {
   const sockets = [
     listener(22, "0.0.0.0"),
     listener(22, "::"),
@@ -325,11 +325,11 @@ describe("computeExposure on legend-sg's sockets", () => {
     listener(41641, "::", "tailscaled", "udp"),
   ];
   const snapshot: GuardNodeReality = {
-    node_id: "legend-sg",
+    node_id: "origin-sg",
     collected_at: "2026-09-05T11:16:35Z",
     listeners: sockets,
     interfaces: [
-      { name: "eth0", addresses: ["77.93.91.41/24"], up: true },
+      { name: "eth0", addresses: ["192.0.2.102/24"], up: true },
       { name: "lo", addresses: ["127.0.0.1/8", "::1/128"], up: true },
       { name: "tailscale0", addresses: ["100.86.92.48/32", "fd7a:115c:a1e0::cb39:5c30/128"], up: true },
     ],

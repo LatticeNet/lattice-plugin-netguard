@@ -48,7 +48,7 @@ describe("node group bindings", () => {
   // A node's adopted baseline is that node's alone; binding it to a node
   // group would copy one machine's ports onto every member.
   it("offers stored groups that are not listed and not a node's baseline", () => {
-    const groups = [group("sg-web", "web"), group("sg-legacy-tokyo", "tokyo baseline"), group("sg-ssh", "ssh"), group("cd-nas", "nas", { source: "legacy" })];
+    const groups = [group("sg-web", "web"), group("sg-legacy-tokyo", "tokyo baseline"), group("sg-ssh", "ssh"), group("team-a-nas", "nas", { source: "legacy" })];
     expect(bindableGroups(groups, ["sg-web"]).map((g) => g.id)).toEqual(["sg-ssh"]);
   });
 

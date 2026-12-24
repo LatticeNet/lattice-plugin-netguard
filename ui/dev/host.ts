@@ -18,7 +18,7 @@
  * key that is not one of the harness's own is page state, handed to the
  * plugin as `pageState` in init, and a `lattice.plugin.state` replaces those
  * keys with a history replace, without reloading the frame. So
- * `?view=nodes&open=metix-dmit-2` opens that node's panel, and a reload of
+ * `?view=nodes&open=team-b-door-2` opens that node's panel, and a reload of
  * the harness lands where the plugin was. `oldhost=1` plays a console from
  * before the contract: no `pageState`, state messages ignored.
  *

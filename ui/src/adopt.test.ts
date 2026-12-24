@@ -10,14 +10,14 @@ const lan: GuardZone = { id: "office", name: "Office VPN", cidrs: ["10.99.0.0/16
 const ctx: ExposureContext = { groups: [], zones: [lan] };
 
 const baseline: GuardNode = {
-  node_id: "cd-homeserver",
-  node_name: "[cd]-homeserver",
+  node_id: "team-a-homeserver",
+  node_name: "[team-a]-homeserver",
   source: "legacy",
-  binding: { node_id: "cd-homeserver", group_ids: ["legacy:cd-homeserver"], zone_ids: ["office"], managed: false, version: 1 },
+  binding: { node_id: "team-a-homeserver", group_ids: ["legacy:team-a-homeserver"], zone_ids: ["office"], managed: false, version: 1 },
   groups: [
     {
-      id: "legacy:cd-homeserver",
-      name: "cd-homeserver baseline",
+      id: "legacy:team-a-homeserver",
+      name: "team-a-homeserver baseline",
       version: 1,
       source: "legacy",
       rules: [
@@ -36,8 +36,8 @@ function span(from: number, verdict: OpenSpan["verdict"], processes: string[]): 
 
 function view(over: Partial<PostureRow> = {}, detail: DetailState = "loaded"): ExposureRowView {
   const row: PostureRow = {
-    nodeId: "cd-homeserver",
-    nodeName: "[cd]-homeserver",
+    nodeId: "team-a-homeserver",
+    nodeName: "[team-a]-homeserver",
     coverage: "legacy",
     snapshotStatus: "fresh",
     driftState: "unknown",
@@ -52,7 +52,7 @@ function view(over: Partial<PostureRow> = {}, detail: DetailState = "loaded"): E
     open: [span(22, "allowed", ["sshd"]), span(80, "allowed", ["nginx"]), span(5432, "unexplained", ["postgres"]), span(9000, "unknown", [])],
     confined: [],
     unexplained: 1,
-    managedBy: { kind: "legacy", names: ["cd-homeserver baseline"] },
+    managedBy: { kind: "legacy", names: ["team-a-homeserver baseline"] },
     enforced: false,
     rulesRead: true,
   };
@@ -62,7 +62,7 @@ function view(over: Partial<PostureRow> = {}, detail: DetailState = "loaded"): E
 describe("the adopt preview", () => {
   it("lists the baseline's rules, the zones, and the open ports the first apply closes", () => {
     const preview = adoptPreview(view(), ctx);
-    expect(preview.groupNames).toEqual(["cd-homeserver baseline"]);
+    expect(preview.groupNames).toEqual(["team-a-homeserver baseline"]);
     expect(preview.rules.map((rule) => [rule.sentence, rule.disabled])).toEqual([
       ["allows TCP 22 from anywhere", false],
       ["allows TCP 80, 443 from anywhere", false],
@@ -91,7 +91,7 @@ describe("ports reachable today by another path", () => {
   const tailscale: GuardZone = { id: "tailscale", name: "tailscale", interfaces: ["tailscale0"], cidrs: ["100.64.0.0/10"] };
   const zoned: ExposureContext = { groups: [], zones: [lan, tailscale] };
   const reality: GuardNodeReality = {
-    node_id: "cd-homeserver",
+    node_id: "team-a-homeserver",
     collected_at: "2026-09-30T09:00:00Z",
     interfaces: [
       { name: "eth0", addresses: ["203.0.113.5/24"] },
@@ -172,7 +172,7 @@ describe("ports reachable today by another path", () => {
     const wg: GuardZone = { id: "wireguard", name: "wireguard", interfaces: ["wg0"], cidrs: ["10.66.0.0/24"] };
     const wgCtx: ExposureContext = { groups: [], zones: [lan, wg] };
     const wgReality: GuardNodeReality = {
-      node_id: "cd-homeserver",
+      node_id: "team-a-homeserver",
       collected_at: "2026-09-30T09:00:00Z",
       interfaces: [{ name: "wg0", addresses: ["10.66.0.5/24", "fd00:66::5/64"] }],
       listeners: [

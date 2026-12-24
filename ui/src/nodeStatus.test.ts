@@ -9,8 +9,8 @@ import type { PostureRow } from "./posture";
 
 function row(over: Partial<PostureRow> = {}): PostureRow {
   return {
-    nodeId: "cd-build-1",
-    nodeName: "[cd]-build-1",
+    nodeId: "team-a-build-1",
+    nodeName: "[team-a]-build-1",
     coverage: "managed",
     snapshotStatus: "fresh",
     driftState: "in_sync",
@@ -26,7 +26,7 @@ function row(over: Partial<PostureRow> = {}): PostureRow {
 
 function exposure(over: Partial<NodeExposure> = {}): NodeExposure {
   return {
-    nodeId: "cd-build-1",
+    nodeId: "team-a-build-1",
     evidence: "fresh",
     collectedAt: "2026-10-04T15:52:00Z",
     open: [],
@@ -232,17 +232,17 @@ describe("managedCell", () => {
 
 describe("idAddsInformation", () => {
   it("leaves out an id that is only the name's slug", () => {
-    expect(idAddsInformation("[Metix]-DMIT-2", "metix-dmit-2")).toBe(false);
-    expect(idAddsInformation("[cd]-Aaitr-HK", "node_cd-aaitr-hk")).toBe(false);
+    expect(idAddsInformation("[Team-B]-DOOR-2", "team-b-door-2")).toBe(false);
+    expect(idAddsInformation("[team-a]-Cache-HK", "node_team-a-cache-hk")).toBe(false);
     expect(idAddsInformation("fra-exit-02", "fra-exit-02")).toBe(false);
   });
 
   it("keeps an id that says something the name does not", () => {
-    expect(idAddsInformation("[cd]-homeserver", "cd-nas-old")).toBe(true);
-    expect(idAddsInformation("[openjobs-vpn]-SG-1", "node_4kd82mwqxr9tzb1v")).toBe(true);
+    expect(idAddsInformation("[team-a]-homeserver", "team-a-nas-old")).toBe(true);
+    expect(idAddsInformation("[workshop-vpn]-SG-1", "node_4kd82mwqxr9tzb1v")).toBe(true);
   });
 
   it("prints no id under a row whose name is already the id", () => {
-    expect(idAddsInformation("", "metix-dmit-2")).toBe(false);
+    expect(idAddsInformation("", "team-b-door-2")).toBe(false);
   });
 });

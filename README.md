@@ -141,7 +141,7 @@ npm run dev
 # http://localhost:5183/dev.html?scenario=fleet&width=1440
 # scenario=fleet|empty|readonly|failing  width=1440|1024|375  theme=dark|light
 # frame=<pane height>  zoom=<factor>  latency=<ms, holds every answer to look at the skeleton>
-# any other key is page state: view=nodes&open=metix-dmit-2&show=attention
+# any other key is page state: view=nodes&open=team-b-door-2&show=attention
 # oldhost=1 plays a console from before page state (plugin=<query> then reaches the frame's own query)
 ```
 
